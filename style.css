@@ -260,3 +260,100 @@ body {
 .hidden {
   display: none !important;
 }
+
+
+/* ===== أنيميشن الافتتاحية ===== */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  animation: introOut 0.7s ease 3.6s forwards;
+}
+
+/* الكبسولة: عمودية وبتلف وبعدين بتتقسم */
+.intro-capsule {
+  position: relative;
+  width: 56px;
+  height: 120px;
+  animation: capsuleSpin 1.4s ease-in-out forwards;
+}
+.half {
+  position: absolute;
+  left: 0;
+  width: 56px;
+  height: 60px;
+  background: #f8fafc;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+.half-top {
+  top: 0;
+  border-radius: 28px 28px 0 0;
+  animation: splitUp 0.6s ease 1.2s forwards;
+}
+.half-bottom {
+  bottom: 0;
+  border-radius: 0 0 28px 28px;
+  background: #99f6e4;
+  animation: splitDown 0.6s ease 1.2s forwards;
+}
+
+/* خط النبض: بيترسم بعد ما الكبسولة تتقسم */
+.intro-ecg {
+  width: 260px;
+  height: 52px;
+  opacity: 0;
+  animation: ecgShow 0.1s linear 1.4s forwards;
+}
+.intro-ecg path {
+  fill: none;
+  stroke: #f8fafc;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: ecgDraw 1.4s ease 1.4s forwards;
+}
+
+@keyframes capsuleSpin {
+  0% { transform: scale(0.3) rotate(-90deg); opacity: 0; }
+  60% { transform: scale(1) rotate(20deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes splitUp { to { transform: translateY(-22px); } }
+@keyframes splitDown { to { transform: translateY(22px); } }
+@keyframes ecgShow { to { opacity: 1; } }
+@keyframes ecgDraw { to { stroke-dashoffset: 0; } }
+@keyframes introOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* العنوان يظهر بنعومة بعد الافتتاحية */
+.site-header h1,
+.site-header p {
+  animation: fadeUp 0.8s ease 3.9s both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* اسم المطوّر في الافتتاحية */
+.intro-name {
+  color: #f8fafc;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  opacity: 0;
+  animation: nameIn 0.8s ease 2.2s forwards;
+}
+@keyframes nameIn {
+  from { opacity: 0; transform: translateY(10px); letter-spacing: 14px; }
+  to { opacity: 1; transform: translateY(0); letter-spacing: 6px; }
+}
