@@ -1,20 +1,60 @@
-
-
 <!DOCTYPE html>
+<!-- الصفحة الرئيسية لموقع البحث عن الأدوية المصرية - النسخة الثانية -->
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>بحث الأدوية</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البحث عن الأدوية المصرية</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h1>بحث الأدوية</h1>
-  <p class="subtitle">ابحث بالاسم التجاري أو الاسم العلمي</p>
-  <input id="search" placeholder="اكتب اسم الدواء">
-  <p id="count"></p>
-  <div id="details"></div>
-  <ul id="results"></ul>
+
+  <!-- رأس الصفحة: العنوان ووصف بسيط -->
+  <header class="site-header">
+    <h1>🔍 البحث عن الأدوية المصرية</h1>
+    <p>ابحث بالاسم العربي أو الإنجليزي في أكثر من 27 ألف منتج</p>
+  </header>
+
+  <main class="container">
+
+    <!-- صندوق البحث -->
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="اكتب اسم الدواء هنا... مثال: باراسيتامول أو cataflam"
+        autocomplete="off"
+      />
+    </div>
+
+    <!-- سطر الحالة: يظهر "جاري التحميل" أو عدد النتائج أو رسالة خطأ -->
+    <div id="statusLine" class="status-line"></div>
+
+    <!-- منطقة النتائج: بتتملى من app.js -->
+    <div id="results" class="results"></div>
+
+    <!-- أزرار التنقل بين الصفحات (السابق / التالي) -->
+    <div id="pagination" class="pagination hidden">
+      <button id="prevBtn" type="button">السابق ←</button>
+      <span id="pageInfo"></span>
+      <button id="nextBtn" type="button">→ التالي</button>
+    </div>
+
+    <!-- لوحة التفاصيل: بتظهر لما نضغط على نتيجة -->
+    <div id="detailsPanel" class="details-panel hidden">
+      <button id="closeDetails" class="close-btn" type="button">✕ إغلاق</button>
+      <div id="detailsContent"></div>
+    </div>
+
+  </main>
+
+  <!-- تنبيه الأسعار -->
+  <footer class="site-footer">
+    <p>الأسعار استرشادية وقابلة للتغيير، تأكد من السعر الرسمي في الصيدلية.</p>
+    <p>البيانات من مشروع <a href="https://github.com/mahmoudfalous/eg-drugs" target="_blank" rel="noopener">eg-drugs</a> (محمود محمد) بترخيص CC BY 4.0. مش بيانات رسمية من هيئة الدواء.</p>
+    <p>البيانات من قاعدة بيانات الأدوية المصرية المفتوحة.</p>
+  </footer>
+
   <script src="app.js"></script>
 </body>
 </html>

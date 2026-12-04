@@ -1,81 +1,262 @@
+/* تنسيقات موقع البحث عن الأدوية - النسخة الثانية
+   الألوان الأساسية (نفس هوية النسخة الأولى):
+   - تركوازي غامق: #0f766e
+   - تركوازي فاتح: #14b8a6
+   - خلفية فاتحة جدا: #f8fafc
+*/
 
-:root {
-  --primary: #0f766e;
-  --primary-dark: #115e59;
-  --accent: #14b8a6;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-* { box-sizing: border-box; }
+
 body {
-  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-  max-width: 640px;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ====== رأس الصفحة ====== */
+.site-header {
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  color: #ffffff;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.site-header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.site-header p {
+  opacity: 0.9;
+}
+
+/* ====== الحاوية الرئيسية ====== */
+.container {
+  max-width: 800px;
   margin: 0 auto;
-  padding: 32px 16px 60px;
-  background: var(--bg);
-  color: var(--text);
+  padding: 20px 15px 40px;
 }
-h1 { font-size: 26px; margin: 0 0 6px; color: var(--primary-dark); text-align: center; }
-.subtitle { text-align: center; color: var(--muted); font-size: 13px; margin: 0 0 22px; }
-#search {
+
+/* ====== صندوق البحث ====== */
+.search-box {
+  margin: 20px 0 10px;
+}
+
+.search-box input {
   width: 100%;
-  padding: 14px 16px;
-  font-size: 16px;
-  border: 2px solid var(--border);
+  padding: 14px 18px;
+  font-size: 1.1rem;
+  border: 2px solid #14b8a6;
   border-radius: 12px;
-  background: var(--card);
   outline: none;
+  background: #ffffff;
 }
-#search:focus { border-color: var(--accent); }
-#count { font-size: 13px; color: var(--muted); margin: 10px 2px; }
-#results { list-style: none; padding: 0; margin: 0; }
-#results li {
-  background: var(--card);
-  padding: 14px 16px;
-  border-radius: 12px;
-  margin-bottom: 10px;
-  border: 1px solid var(--border);
-  border-right: 4px solid var(--accent);
-  box-shadow: 0 1px 3px rgba(15,23,42,.04);
+
+.search-box input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25);
 }
-#results strong { color: var(--primary-dark); font-size: 15px; }
-#results .sub { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
 
-
-
-
-
-#results li { cursor: pointer; }
-#results li:hover { border-color: var(--accent); }
-#details { display: none; }
-#details.show {
-  display: block;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px;
-  margin: 16px 0;
+/* ====== سطر الحالة (تحميل / عدد النتائج / خطأ) ====== */
+.status-line {
+  min-height: 1.7em;
+  margin: 8px 4px;
+  color: #0f766e;
+  font-weight: bold;
 }
-#details h2 { font-size: 18px; color: var(--primary-dark); margin: 0 0 4px; }
-#details .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
-#details .info { list-style: none; padding: 0; margin: 0; }
-#details .info li {
-  font-size: 13px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border);
-  line-height: 1.6;
+
+.status-line.error {
+  color: #b91c1c;
 }
-#details .info li span { color: var(--muted); display: block; font-size: 12px; }
-#close {
-  margin-top: 14px;
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
+
+/* ====== النتائج ====== */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-right: 5px solid #14b8a6;
+  border-radius: 10px;
+  padding: 12px 15px;
   cursor: pointer;
-  font-size: 14px;
+  transition: box-shadow 0.2s;
+}
+
+.result-card:hover {
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+}
+
+.result-card .drug-name {
+  font-weight: bold;
+  color: #0f766e;
+  font-size: 1.05rem;
+}
+
+.result-card .drug-arabic {
+  color: #475569;
+}
+
+.result-card .drug-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
+.result-card .company {
+  color: #64748b;
+}
+
+.result-card .price {
+  color: #0f766e;
+  font-weight: bold;
+}
+
+/* ====== أزرار الصفحات ====== */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.pagination button {
+  background: #0f766e;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+#pageInfo {
+  color: #475569;
+}
+
+/* ====== لوحة التفاصيل ====== */
+.details-panel {
+  background: #ffffff;
+  border: 2px solid #14b8a6;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 15px;
+}
+
+.close-btn {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 12px;
+  cursor: pointer;
+  float: left;
+}
+
+.details-panel h2 {
+  color: #0f766e;
+  margin-bottom: 4px;
+}
+
+.details-panel .arabic-name {
+  color: #475569;
+  margin-bottom: 15px;
+}
+
+.detail-row {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.detail-row .label {
+  font-weight: bold;
+  color: #0f766e;
+  min-width: 110px;
+}
+
+.detail-row .old-price {
+  text-decoration: line-through;
+  color: #94a3b8;
+  margin-right: 8px;
+}
+
+.uses-text {
+  padding: 8px 0;
+  white-space: pre-line;
+}
+
+/* زرار البدائل */
+.alternatives-btn {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  background: #14b8a6;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.alternatives-btn:hover {
+  background: #0f766e;
+}
+
+/* قائمة البدائل */
+.alternatives-list {
+  margin-top: 12px;
+}
+
+.alternatives-list h3 {
+  color: #0f766e;
+  margin-bottom: 8px;
+}
+
+.alt-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.alt-item .alt-price {
+  color: #0f766e;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* ====== تذييل الصفحة ====== */
+.site-footer {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+  padding: 15px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* كلاس عام لإخفاء أي عنصر */
+.hidden {
+  display: none !important;
 }
